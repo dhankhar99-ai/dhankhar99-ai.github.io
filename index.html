@@ -3,34 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhankhar Digital Labs — Mobile Apps</title>
-  <meta name="description" content="Official app portfolio of Dhankhar Digital Labs. Creators of Milezy — Smart Vehicle Garage, Fuel Mileage & GPS Trip Tracker." />
+  <title>Arka Digital Studio — Mobile Apps</title>
+  <meta name="description" content="Official app portfolio of Arka Digital Studio. Creators of Milezy — Smart Vehicle Garage, Fuel Mileage & GPS Trip Tracker." />
+  <link rel="icon" type="image/png" href="./arka_favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Default: Bright Morning Sunrise & Leaf-Green Theme (matches Arka logo) */
     :root {
-      --bg: #0b1120;
-      --bg-soft: #111a2e;
-      --card: rgba(30, 41, 59, 0.72);
-      --card-border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-dark: #ea580c;
-      --emerald: #10b981;
-      --cyan: #38bdf8;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --bg: #f6fbf5;
+      --bg-soft: #eaf5e8;
+      --card: #ffffff;
+      --card-border: rgba(20, 108, 28, 0.13);
+      --text: #0f2414;
+      --muted: #4b6352;
+      --green-dark: #0e5a16;
+      --green: #1e8e1e;
+      --green-light: #49b618;
+      --orange: #ff6b00;
+      --amber: #f59e0b;
+      --sun-gold: #facc15;
+      --shadow: 0 14px 36px rgba(14, 90, 22, 0.08);
+      --logo-pill-bg: transparent;
     }
 
-    body.light {
-      --bg: #f8fafc;
-      --bg-soft: #eef2f7;
-      --card: #ffffff;
-      --card-border: rgba(15, 23, 42, 0.09);
-      --text: #0f172a;
-      --muted: #475569;
-      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    /* Dark Mode: Deep Forest Night & Glowing Sunrise */
+    body.dark {
+      --bg: #07140b;
+      --bg-soft: #0e2214;
+      --card: rgba(16, 36, 22, 0.84);
+      --card-border: rgba(73, 182, 24, 0.22);
+      --text: #f0fdf4;
+      --muted: #9eb8a6;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --logo-pill-bg: rgba(255, 255, 255, 0.94);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,22 +52,28 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Ambient background glows */
+    /* Ambient Sunrise & Leaf-Green Glow */
     .bg-glow {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -1;
       background:
-        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 40%);
+        radial-gradient(circle at 14% 8%, rgba(255, 107, 0, 0.13), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(73, 182, 24, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.10), transparent 42%);
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
       padding: 0 22px;
+    }
+
+    /* Top Accent Ribbon matching Arka's Green + Orange swoosh */
+    .top-ribbon {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-light), var(--amber), var(--orange));
     }
 
     /* Navbar */
@@ -70,7 +83,7 @@
       z-index: 20;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       border-bottom: 1px solid var(--card-border);
     }
 
@@ -78,7 +91,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 76px;
+      gap: 12px;
     }
 
     .brand {
@@ -89,38 +103,39 @@
       color: var(--text);
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      display: grid;
-      place-items: center;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 900;
-      font-size: 20px;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
-    }
-
-    .brand-name {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav-actions {
-      display: flex;
+    .logo-wrap {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      background: var(--logo-pill-bg);
+      padding: 5px 10px;
+      border-radius: 12px;
+      transition: background 0.25s ease;
+    }
+
+    .logo-wrap img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .studio-tag {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(30, 142, 30, 0.10);
+      border: 1px solid rgba(30, 142, 30, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.dark .studio-tag {
+      color: #86efac;
+      background: rgba(73, 182, 24, 0.16);
+      border-color: rgba(73, 182, 24, 0.35);
     }
 
     .theme-btn {
@@ -130,22 +145,23 @@
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .theme-btn:hover {
       transform: translateY(-1px);
-      border-color: var(--accent);
+      border-color: var(--orange);
     }
 
     /* Hero */
     .hero {
-      padding: 68px 0 42px;
+      padding: 64px 0 40px;
       text-align: center;
     }
 
@@ -153,14 +169,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: var(--accent);
+      background: linear-gradient(135deg, rgba(30, 142, 30, 0.12), rgba(255, 107, 0, 0.12));
+      border: 1px solid rgba(255, 107, 0, 0.30);
+      color: var(--orange);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
       margin-bottom: 18px;
     }
 
@@ -174,7 +190,13 @@
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #fbbf24, #f97316, #38bdf8);
+      background: linear-gradient(125deg, var(--green-dark), var(--green-light) 45%, var(--orange) 88%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .gradient-text {
+      background: linear-gradient(125deg, #4ade80, #a3e635 45%, #fb923c 88%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -199,7 +221,7 @@
       background: var(--card);
       border: 1px solid var(--card-border);
       color: var(--muted);
-      padding: 8px 18px;
+      padding: 9px 19px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -208,10 +230,10 @@
     }
 
     .filter-pill.active, .filter-pill:hover {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      background: linear-gradient(135deg, var(--green), var(--green-light));
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+      box-shadow: 0 8px 20px rgba(30, 142, 30, 0.28);
     }
 
     /* Apps Grid */
@@ -219,7 +241,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 24px;
-      margin-bottom: 64px;
+      margin-bottom: 60px;
     }
 
     .app-card {
@@ -233,12 +255,24 @@
       gap: 16px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--green-light), var(--orange));
+      opacity: 0.85;
     }
 
     .app-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(245, 158, 11, 0.45);
+      border-color: rgba(255, 107, 0, 0.42);
+      box-shadow: 0 22px 48px rgba(14, 90, 22, 0.14);
     }
 
     .app-top {
@@ -265,7 +299,8 @@
       color: #fff;
       flex-shrink: 0;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 20px rgba(14, 90, 22, 0.16);
     }
 
     .app-icon img {
@@ -300,15 +335,19 @@
     }
 
     .status-live {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(30, 142, 30, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(30, 142, 30, 0.30);
+    }
+
+    body.dark .status-live {
+      color: #4ade80;
     }
 
     .status-soon {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(255, 107, 0, 0.12);
+      color: var(--orange);
+      border: 1px solid rgba(255, 107, 0, 0.30);
     }
 
     .dot {
@@ -352,7 +391,7 @@
       min-width: 170px;
       text-align: center;
       text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      background: linear-gradient(135deg, var(--orange), var(--amber));
       color: #fff;
       font-weight: 800;
       font-size: 13.5px;
@@ -362,7 +401,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
@@ -400,29 +439,31 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--green);
+      color: var(--green);
     }
 
-    /* Highlights Strip */
+    /* Pillars */
     .pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
-      margin-bottom: 64px;
+      margin-bottom: 60px;
     }
 
     .pillar {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
     .pillar h3 {
       font-family: 'Outfit', sans-serif;
       font-size: 16px;
       margin-bottom: 6px;
+      color: var(--text);
     }
 
     .pillar p {
@@ -458,37 +499,40 @@
     }
 
     .footer-links a:hover {
-      color: var(--accent);
+      color: var(--orange);
+    }
+
+    @media (max-width: 520px) {
+      .studio-tag { display: none; }
+      .logo-wrap img { height: 32px; }
     }
   </style>
 </head>
 <body>
+  <div class="top-ribbon"></div>
   <div class="bg-glow"></div>
 
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <div class="brand-mark">D</div>
-        <div>
-          <span class="brand-name">Dhankhar Digital Labs</span>
-          <span class="brand-sub">Smart Everyday Android Apps</span>
-        </div>
+        <span class="logo-wrap">
+          <img src="./arka_logo.png" alt="Arka Digital Studio" />
+        </span>
+        <span class="studio-tag">Digital Studio</span>
       </a>
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-          <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Light</span>
-        </button>
-      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-badge">🚀 Built in India • Offline-First &amp; Fast</div>
-      <h1>Thoughtfully Crafted Apps for <span class="gradient-text">Everyday Utility</span></h1>
+      <div class="hero-badge">☀️ Arka Digital Studio • Crafted in India</div>
+      <h1>Fresh, Intelligent Apps for <span class="gradient-text">Everyday Life</span></h1>
       <p>
-        We build clean, fast, privacy-first Android apps designed to save time, organize your daily essentials, and work seamlessly even without internet.
+        Inspired by the rising sun, Arka Digital Studio builds clean, fast, privacy-first Android apps that bring clarity to your daily mobility, finances, and essentials.
       </p>
       <div class="filters" id="filterBar">
         <button class="filter-pill active" data-filter="all">All Apps</button>
@@ -497,28 +541,27 @@
       </div>
     </section>
 
-    <!-- Apps are dynamically rendered from the APPS list below -->
     <section class="apps-grid" id="appsGrid"></section>
 
     <section class="pillars">
       <div class="pillar">
-        <h3>🔒 Privacy-First &amp; Offline</h3>
-        <p>Your personal records stay safely on your device with optional encrypted Google Drive cloud backup.</p>
+        <h3>🌿 Clean &amp; Privacy-First</h3>
+        <p>Offline-first design keeps your personal records safely on your device with optional Google Drive backup.</p>
       </div>
       <div class="pillar">
-        <h3>⚡ Built with Flutter</h3>
-        <p>Silky-smooth native performance, crisp Light &amp; Dark themes, and low battery footprint across devices.</p>
+        <h3>☀️ Bright, Effortless UX</h3>
+        <p>Thoughtful interfaces with crisp Day &amp; Night themes, smooth animations, and zero unnecessary clutter.</p>
       </div>
       <div class="pillar">
-        <h3>🇮🇳 Tailored for Real Needs</h3>
-        <p>Practical features crafted around real-world workflows—from Indian vehicle catalogs to on-device OCR scanning.</p>
+        <h3>⚡ Built for Real Journeys</h3>
+        <p>Practical tools crafted around everyday needs—from on-device fuel OCR scanning to smart alerts.</p>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> Dhankhar Digital Labs. All rights reserved.</div>
+      <div>© <span id="year"></span> Arka Digital Studio. All rights reserved.</div>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=com.milezy.app.milezy" target="_blank" rel="noopener">Google Play</a>
         <a href="/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
@@ -528,8 +571,8 @@
 
   <script>
     // =========================================================================
-    // HOW TO ADD A NEW APP:
-    // Just copy one { ... } object below and paste it into the APPS array!
+    // HOW TO ADD MORE APPS:
+    // Upload your new app icon PNG to this repo and add a new { ... } object!
     // =========================================================================
     const APPS = [
       {
@@ -537,9 +580,8 @@
         category: "Auto & Vehicles",
         status: "live", // "live" or "soon"
         iconEmoji: "🏍️",
-        iconGradient: "linear-gradient(135deg, #f59e0b, #ea580c)",
-        // Optional: paste your app icon URL below (e.g. from your GitHub repo)
-        iconUrl: "./milezy_logo_512.png",
+        iconGradient: "linear-gradient(135deg, #1e8e1e, #ff6b00)",
+        iconUrl: "./milezy_logo.png",
         description:
           "Smart vehicle garage, real-world fuel mileage calculator, AI petrol pump & receipt OCR scanner, live GPS trip speedometer, digital RC/PUC/Insurance locker, and maintenance reminders.",
         features: [
@@ -550,18 +592,17 @@
           "PDF / CSV Reports"
         ],
         playStoreUrl: "https://play.google.com/store/apps/details?id=com.milezy.app.milezy",
-        // Optional: replace with your Google Site Privacy Policy URL
         privacyUrl: ""
       },
       {
         name: "Next App Coming Soon",
-        category: "Productivity & Utility",
+        category: "Smart Everyday Utility",
         status: "soon",
-        iconEmoji: "✨",
-        iconGradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
-        iconUrl: "",
+        iconEmoji: "☀️",
+        iconGradient: "linear-gradient(135deg, #136f1a, #49b618)",
+        iconUrl: "./arka_favicon.png",
         description:
-          "We are actively building our next privacy-first Android app. Stay tuned for upcoming releases from Dhankhar Digital Labs!",
+          "We are crafting our next offline-first Android app at Arka Digital Studio. Stay tuned for upcoming releases on Google Play!",
         features: ["Offline-First", "Clean Material UI", "Android 15 Ready"],
         playStoreUrl: "",
         privacyUrl: ""
@@ -576,7 +617,7 @@
       grid.innerHTML = list.map(app => {
         const isLive = app.status === "live";
         const iconHtml = app.iconUrl
-          ? `<img src="${app.iconUrl}" alt="${app.name} icon" onerror="this.remove();this.parentElement.textContent='${app.iconEmoji}'" />`
+          ? `<img src="${app.iconUrl}" alt="${app.name} icon" onerror="var p=this.parentElement;this.remove();if(p)p.textContent='${app.iconEmoji}'" />`
           : app.iconEmoji;
 
         const badgeHtml = isLive
@@ -624,15 +665,15 @@
       });
     });
 
-    // Theme toggle
+    // Day / Night theme toggle (defaults to crisp light theme to showcase the Arka logo)
     const toggleBtn = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
     toggleBtn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      const isLight = document.body.classList.contains("light");
-      themeIcon.textContent = isLight ? "🌙" : "☀️";
-      themeLabel.textContent = isLight ? "Dark" : "Light";
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Light" : "Dark";
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
