@@ -1,8 +1,642 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Milezy</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:48px;">
-  <h1>Milezy — Vehicle Garage &amp; Fuel Mileage Tracker</h1>
-  <p><a href="https://play.google.com/store/apps/details?id=com.milezy.app.milezy">Download Milezy on Google Play</a></p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhankhar Digital Labs — Mobile Apps</title>
+  <meta name="description" content="Official app portfolio of Dhankhar Digital Labs. Creators of Milezy — Smart Vehicle Garage, Fuel Mileage & GPS Trip Tracker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #ea580c;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --bg-soft: #eef2f7;
+      --card: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient background glows */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 40%);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: grid;
+      place-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    }
+
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 42px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fbbf24, #f97316, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .app-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .app-category {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-live {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-soon {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 170px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-disabled {
+      flex: 1;
+      text-align: center;
+      background: var(--bg-soft);
+      color: var(--muted);
+      border: 1px dashed var(--card-border);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: default;
+    }
+
+    .btn-ghost {
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Highlights Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 64px;
+    }
+
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .pillar h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-mark">D</div>
+        <div>
+          <span class="brand-name">Dhankhar Digital Labs</span>
+          <span class="brand-sub">Smart Everyday Android Apps</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">🚀 Built in India • Offline-First &amp; Fast</div>
+      <h1>Thoughtfully Crafted Apps for <span class="gradient-text">Everyday Utility</span></h1>
+      <p>
+        We build clean, fast, privacy-first Android apps designed to save time, organize your daily essentials, and work seamlessly even without internet.
+      </p>
+      <div class="filters" id="filterBar">
+        <button class="filter-pill active" data-filter="all">All Apps</button>
+        <button class="filter-pill" data-filter="live">Live on Play Store</button>
+        <button class="filter-pill" data-filter="soon">Coming Soon</button>
+      </div>
+    </section>
+
+    <!-- Apps are dynamically rendered from the APPS list below -->
+    <section class="apps-grid" id="appsGrid"></section>
+
+    <section class="pillars">
+      <div class="pillar">
+        <h3>🔒 Privacy-First &amp; Offline</h3>
+        <p>Your personal records stay safely on your device with optional encrypted Google Drive cloud backup.</p>
+      </div>
+      <div class="pillar">
+        <h3>⚡ Built with Flutter</h3>
+        <p>Silky-smooth native performance, crisp Light &amp; Dark themes, and low battery footprint across devices.</p>
+      </div>
+      <div class="pillar">
+        <h3>🇮🇳 Tailored for Real Needs</h3>
+        <p>Practical features crafted around real-world workflows—from Indian vehicle catalogs to on-device OCR scanning.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Dhankhar Digital Labs. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.milezy.app.milezy" target="_blank" rel="noopener">Google Play</a>
+        <a href="/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // HOW TO ADD A NEW APP:
+    // Just copy one { ... } object below and paste it into the APPS array!
+    // =========================================================================
+    const APPS = [
+      {
+        name: "Milezy",
+        category: "Auto & Vehicles",
+        status: "live", // "live" or "soon"
+        iconEmoji: "🏍️",
+        iconGradient: "linear-gradient(135deg, #f59e0b, #ea580c)",
+        // Optional: paste your app icon URL below (e.g. from your GitHub repo)
+        iconUrl: "https://raw.githubusercontent.com/dhankhar99-ai/milezy/main/assets/images/milezy_play_store_icon_512x512.png",
+        description:
+          "Smart vehicle garage, real-world fuel mileage calculator, AI petrol pump & receipt OCR scanner, live GPS trip speedometer, digital RC/PUC/Insurance locker, and maintenance reminders.",
+        features: [
+          "AI Fuel & Receipt OCR",
+          "Live GPS Speedometer",
+          "1,550+ Vehicle Presets",
+          "PUC & Insurance Alerts",
+          "PDF / CSV Reports"
+        ],
+        playStoreUrl: "https://play.google.com/store/apps/details?id=com.milezy.app.milezy",
+        // Optional: replace with your Google Site Privacy Policy URL
+        privacyUrl: ""
+      },
+      {
+        name: "Next App Coming Soon",
+        category: "Productivity & Utility",
+        status: "soon",
+        iconEmoji: "✨",
+        iconGradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
+        iconUrl: "",
+        description:
+          "We are actively building our next privacy-first Android app. Stay tuned for upcoming releases from Dhankhar Digital Labs!",
+        features: ["Offline-First", "Clean Material UI", "Android 15 Ready"],
+        playStoreUrl: "",
+        privacyUrl: ""
+      }
+    ];
+
+    const grid = document.getElementById("appsGrid");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+
+    function renderApps(filter = "all") {
+      const list = filter === "all" ? APPS : APPS.filter(a => a.status === filter);
+      grid.innerHTML = list.map(app => {
+        const isLive = app.status === "live";
+        const iconHtml = app.iconUrl
+          ? `<img src="${app.iconUrl}" alt="${app.name} icon" onerror="this.remove();this.parentElement.textContent='${app.iconEmoji}'" />`
+          : app.iconEmoji;
+
+        const badgeHtml = isLive
+          ? `<span class="status-badge status-live"><span class="dot"></span>Live on Play</span>`
+          : `<span class="status-badge status-soon"><span class="dot"></span>Coming Soon</span>`;
+
+        const actionBtn = isLive && app.playStoreUrl
+          ? `<a class="btn-primary" href="${app.playStoreUrl}" target="_blank" rel="noopener">▶ Get it on Google Play</a>`
+          : `<span class="btn-disabled">Launching Soon on Google Play</span>`;
+
+        const privacyBtn = app.privacyUrl
+          ? `<a class="btn-ghost" href="${app.privacyUrl}" target="_blank" rel="noopener">Privacy</a>`
+          : "";
+
+        return `
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-id">
+                <div class="app-icon" style="background:${app.iconGradient}">${iconHtml}</div>
+                <div>
+                  <h2 class="app-title">${app.name}</h2>
+                  <div class="app-category">${app.category}</div>
+                </div>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="app-desc">${app.description}</p>
+            <div class="tags">
+              ${app.features.map(f => `<span class="tag">${f}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              ${actionBtn}
+              ${privacyBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderApps(btn.dataset.filter);
+      });
+    });
+
+    // Theme toggle
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      themeIcon.textContent = isLight ? "🌙" : "☀️";
+      themeLabel.textContent = isLight ? "Dark" : "Light";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderApps("all");
+  </script>
 </body>
 </html>
